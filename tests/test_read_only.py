@@ -46,7 +46,7 @@ def test_read_and_write_sets_are_disjoint():
 async def test_read_only_registers_only_read_tools():
     names = await _register(read_only=True)
     assert names == set(READ_ONLY_TOOLS)
-    assert len(names) == 66
+    assert len(names) == 82
 
 
 async def test_read_only_withholds_every_mutating_tool():
@@ -85,7 +85,7 @@ async def test_named_read_tools_survive(tool_name):
 
 
 async def test_default_is_unfiltered():
-    assert len(await _register()) == 140
+    assert len(await _register()) == 174
 
 
 # --- composition with tier selection ------------------------------------------
@@ -118,12 +118,12 @@ async def test_env_var_drives_default(monkeypatch):
     monkeypatch.setattr(tools, "MCP_READ_ONLY", True)
     assert await _register() == set(READ_ONLY_TOOLS)
     monkeypatch.setattr(tools, "MCP_READ_ONLY", False)
-    assert len(await _register()) == 140
+    assert len(await _register()) == 174
 
 
 async def test_explicit_argument_overrides_env_var(monkeypatch):
     monkeypatch.setattr(tools, "MCP_READ_ONLY", True)
-    assert len(await _register(read_only=False)) == 140
+    assert len(await _register(read_only=False)) == 174
     monkeypatch.setattr(tools, "MCP_READ_ONLY", False)
     assert await _register(read_only=True) == set(READ_ONLY_TOOLS)
 
